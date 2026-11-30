@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo se calculó · Peligro en Bogotá con enfoque de género</title>
+<style>
+  body { margin: 0; font: 16px/1.6 system-ui, "Segoe UI", Arial, sans-serif; color: #222; background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 56px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; color: #14213d; margin: 12px 0 4px; }
+  h2 { font-size: 1.2rem; color: #14213d; margin: 34px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  a { color: #0b5f8a; }
+  .volver { display: inline-block; font-weight: 600; }
+  .sub { color: #555; margin-top: 0; }
+  .aviso { border-left: 4px solid #d7191c; background: #fdf1f0; padding: 10px 14px; }
+  .tabla { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 10px 0; }
+  th, td { border: 1px solid #ddd; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f4; }
+  li { margin-bottom: 5px; }
+  footer { margin-top: 36px; font-size: .85rem; color: #666; border-top: 1px solid #ddd; padding-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+<a class="volver" href="index.html">← Volver al mapa</a>
+<h1>Peligro en Bogotá con enfoque de género</h1>
+<p class="sub">Pregunta: ¿qué paraderos del SITP concentran las condiciones de mayor riesgo para las mujeres, al cruzar la calidad del entorno urbano nocturno con la violencia sexual registrada en su territorio?</p>
+<p class="aviso">El índice <strong>ordena paraderos entre sí</strong> para priorizar. No mide la probabilidad de que ocurra un delito ni dice que un paradero sea seguro.</p>
+
+<h2>Cómo leer el mapa</h2>
+<ul>
+  <li><strong>Paraderos:</strong> color según el quinto de la ciudad en que quedan. «Muy alto (crítico)» es el 20 % con índice más alto, por definición. En gris, los que no tienen información suficiente. Los puntos crecen al acercar; como los críticos se dibujan encima, a escala de ciudad parecen más de los que son.</li>
+  <li><strong>Un punto es un paradero, no un lugar:</strong> en un mismo sitio puede haber varios paraderos con igual nombre, cada uno con su código y sus rutas. Sus valores pueden ser casi iguales porque, al estar tan cerca, suelen compartir los datos de UPZ y localidad y buena parte de los puntos SafetiPin. Las estaciones troncales y cuatro paraderos zonales no tienen código en la fuente.</li>
+  <li><strong>10 rutas con más paraderos críticos:</strong> se muestra una sola variante por código de ruta, la que pasa por más paraderos críticos.</li>
+  <li><strong>Violencia sexual al 123 por UPZ:</strong> las UPZ con menos de 5.000 habitantes se marcan aparte porque su tasa es inestable.</li>
+  <li><strong>Delitos sexuales contra mujeres por localidad:</strong> no incluye Sumapaz. Los rangos de color de las capas de tasas se definieron manualmente.</li>
+  <li>Las capas apagadas se activan en la lista de la derecha. Al tocar un elemento se ven sus datos.</li>
+</ul>
+
+<h2>Cómo se calculó</h2>
+<p>El <strong>Índice de Riesgo de Género por Paradero (IRGP)</strong> va de 0 a 1. Cada componente se reescala entre 0 y 1 (mínimo y máximo de la ciudad) y se suma con estos pesos:</p>
+<div class="tabla"><table>
+  <tr><th>Componente</th><th>Fuente y periodo</th><th>Nivel</th><th>Peso</th></tr>
+  <tr><td>Entorno nocturno desfavorable (inverso del índice SafetiPin promedio a 150 m; mínimo 3 puntos)</td><td>SafetiPin: 2015, 2016 y 2019</td><td>Paradero</td><td>0,50</td></tr>
+  <tr><td>Tasa de delitos sexuales contra mujeres, por 100 mil mujeres</td><td>SIEDCO, promedio 2023–2025</td><td>Localidad</td><td>0,30</td></tr>
+  <tr><td>Tasa de reportes de violencia sexual, por 10 mil habitantes</td><td>Línea 123, 2023–2025</td><td>UPZ</td><td>0,20</td></tr>
+</table></div>
+<p>De 7.587 paraderos (155 estaciones troncales y 7.432 paraderos zonales) se calculó el índice en 7.250 (95,6 %). Quedan sin índice 291 con menos de 3 puntos SafetiPin y 46 fuera de las UPZ.</p>
+
+<h2>Qué se encontró</h2>
+<ul>
+  <li>Hay <strong>1.450 paraderos críticos</strong>, con índice entre 0,262 y 0,637. Son paraderos, no lugares distintos: si se agrupan los que tienen el mismo nombre y están a 150 m o menos entre sí, quedan 1.112 sitios (criterio aproximado).</li>
+  <li>Santa Fe, Los Mártires y La Candelaria reúnen el 5 % de los paraderos evaluados y el <strong>25 % de los críticos</strong> (364). Sus tasas SIEDCO son muy superiores a las del resto; es posible que influya tener poca población residente frente a mucha población que solo transita (no se ha verificado).</li>
+  <li>De las 15 UPZ con mayor tasa en la Línea 123 y las 15 con peor entorno, solo 2 coinciden.</li>
+  <li>El entorno desfavorable aparece agrupado en el espacio. En el análisis de puntos calientes (no incluido en este mapa), Fontibón es la localidad con mayor porcentaje.</li>
+  <li>Las rutas con más paraderos críticos son la 7 (74 de 109), la KL307 (70 de 154) y la HL602 (70 de 160).</li>
+</ul>
+
+<h2>La hipótesis no se apoyó</h2>
+<p>Se esperaba que los paraderos con peor entorno se concentraran en UPZ periféricas y que estas tuvieran más violencia sexual. La prueba (U de Mann-Whitney unilateral, α = 0,05) se planeó antes de correrla, aunque después de una exploración descriptiva que ya no la apoyaba. «Periférica» se definió como UPZ de tipo 1 (residencial de urbanización incompleta) y, como contraste, como UPZ en el borde urbano.</p>
+<div class="tabla"><table>
+  <tr><th>Definición y medida</th><th>Mediana periféricas</th><th>Mediana resto</th><th>p</th></tr>
+  <tr><td>Tipo 1 · paraderos en el peor 20 % de entorno</td><td>16,9 %</td><td>19,1 %</td><td>0,91</td></tr>
+  <tr><td>Tipo 1 · tasa 123</td><td>6,40</td><td>6,79</td><td>0,82</td></tr>
+  <tr><td>Borde urbano · paraderos en el peor 20 % de entorno</td><td>25,9 %</td><td>14,1 %</td><td>0,002</td></tr>
+  <tr><td>Borde urbano · tasa 123</td><td>5,86</td><td>7,18</td><td>0,98</td></tr>
+</table></div>
+<p>Solo la parte de entorno tiene apoyo, y únicamente con la definición de borde urbano.</p>
+
+<h2>Limitaciones</h2>
+<ul>
+  <li><strong>Subregistro:</strong> los delitos sexuales se denuncian poco. Los registros miden denuncia o reporte, no todo lo que ocurre.</li>
+  <li><strong>Sexo de la víctima:</strong> la Línea 123 no lo informa.</li>
+  <li><strong>Datos territoriales:</strong> las tasas son de la localidad o la UPZ y se asignan a cada paradero; no describen lo que pasa en ese punto.</li>
+  <li><strong>Fechas del entorno:</strong> el archivo SafetiPin se publica como 2019 pero mezcla puntos de 2015, 2016 y 2019. Los de vías de 2015 califican bastante peor (promedio 1,93) que los de 2019 (2,74), así que parte de las diferencias entre zonas puede deberse al año. Se usan todos; con solo 2019 seguirían siendo críticos 1.180 de los 1.450 (81,4 %).</li>
+  <li><strong>Decisiones del índice:</strong> al cambiar los pesos se mantiene entre el 85,7 % y el 91,7 % de los críticos; al usar percentiles en lugar de mínimo y máximo, el 71,0 %.</li>
+  <li><strong>Alcance:</strong> no se usan encuestas; no se mide cómo se sienten las personas ni se compara a mujeres con hombres.</li>
+</ul>
+
+<footer>
+  <p>Fuentes: SafetiPin y SIEDCO (publicados por la Secretaría Distrital de la Mujer), llamadas tramitadas por la Línea 123 (NUSE), UPZ (Catastro Distrital), localidades (Secretaría Distrital de Planeación), proyecciones de población y GTFS del SITP (TransMilenio, 2026). Mapa base © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+  <p>Trabajo académico del curso Geomática 2026-II, Universidad Nacional de Colombia (equipo GEO_03). No es una publicación oficial.</p>
+</footer>
+</main>
+</body>
+</html>
